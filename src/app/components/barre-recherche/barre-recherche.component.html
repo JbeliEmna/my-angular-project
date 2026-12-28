@@ -1,0 +1,30 @@
+<div class="bg-white rounded-xl shadow p-4 grid gap-4 md:grid-cols-3 items-end">
+  <div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Départ</label>
+    <!-- [(ngModel)] : liaison bidirectionnelle (two-way binding) -->
+    <select [(ngModel)]="filtres.depart" (ngModelChange)="envoyer()"
+            class="w-full border border-slate-300 rounded-lg p-2">
+      <option value="">Toutes les villes</option>
+      @for (ville of villes; track ville) {
+        <option [value]="ville">{{ ville }}</option>
+      }
+    </select>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium text-slate-600 mb-1">Arrivée</label>
+    <select [(ngModel)]="filtres.arrivee" (ngModelChange)="envoyer()"
+            class="w-full border border-slate-300 rounded-lg p-2">
+      <option value="">Toutes les villes</option>
+      @for (ville of villes; track ville) {
+        <option [value]="ville">{{ ville }}</option>
+      }
+    </select>
+  </div>
+
+  <label class="flex items-center gap-2 text-slate-700 pb-2">
+    <input type="checkbox" [(ngModel)]="filtres.disponiblesSeulement" (ngModelChange)="envoyer()"
+           class="w-4 h-4 accent-emerald-600" />
+    Places disponibles seulement
+  </label>
+</div>

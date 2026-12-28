@@ -1,0 +1,95 @@
+{
+  "utilisateurs": [
+    {
+      "id": 1,
+      "nom": "Amine Ben Salah",
+      "email": "amine@etudiant.tn",
+      "telephone": "22123456",
+      "motDePasse": "123456"
+    },
+    {
+      "id": 2,
+      "nom": "Sarra Trabelsi",
+      "email": "sarra@etudiant.tn",
+      "telephone": "55987654",
+      "motDePasse": "123456"
+    },
+    {
+      "id": 3,
+      "nom": "Youssef Gharbi",
+      "email": "youssef@etudiant.tn",
+      "telephone": "98456123",
+      "motDePasse": "123456"
+    },
+    {
+      "id": 4,
+      "nom": "Ines Mansour",
+      "email": "ines@etudiant.tn",
+      "telephone": "27333444",
+      "motDePasse": "123456"
+    },
+    {
+      "id": 5,
+      "nom": "Mohamed Jlassi",
+      "email": "mohamed@etudiant.tn",
+      "telephone": "50111222",
+      "motDePasse": "123456"
+    }
+  ],
+  "trajets": [
+    {
+      "depart": "Béja",
+      "arrivee": "Sfax",
+      "date": "2026-12-18T09:02",
+      "prix": 6,
+      "placesTotal": 3,
+      "voiture": "golf ",
+      "description": "confort ",
+      "conducteurId": 2,
+      "conducteur": "Sarra Trabelsi",
+      "telephone": "55987654",
+      "placesReservees": 0,
+      "id": 1
+    },
+    {
+      "depart": "Gafsa",
+      "arrivee": "Jendouba",
+      "date": "2026-12-12T09:10",
+      "prix": 20,
+      "placesTotal": 2,
+      "voiture": "bmw",
+      "description": "confort , luxe , wifi",
+      "conducteurId": 1,
+      "conducteur": "Amine Ben Salah",
+      "telephone": "22123456",
+      "placesReservees": 0,
+      "id": 2
+    },
+    {
+      "depart": "Kasserine",
+      "arrivee": "Jendouba",
+      "date": "2026-12-17T09:33",
+      "prix": 7,
+      "placesTotal": 4,
+      "voiture": "clio",
+      "description": "confort",
+      "conducteurId": 2,
+      "conducteur": "Sarra Trabelsi",
+      "telephone": "55987654",
+      "placesReservees": 0,
+      "id": 3
+    }
+  ],
+  "reservations": [
+    {
+      "trajetId": 1,
+      "utilisateurId": 1,
+      "conducteurId": 2,
+      "nom": "Amine Ben Salah",
+      "email": "amine@etudiant.tn",
+      "telephone": "22123456",
+      "places": 1,
+      "id": 1
+    }
+  ]
+}

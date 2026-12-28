@@ -1,0 +1,20 @@
+<ul class="divide-y divide-slate-100">
+  @for (p of passagers; track p.id) {
+    <li class="py-3 flex flex-wrap items-center gap-4">
+      <!-- pipe personnalisé initiales : -->
+      <div class="w-10 h-10 rounded-full bg-amber-400 text-emerald-900 font-bold flex items-center justify-center">
+        {{ p.nom | initiales }}
+      </div>
+      <div class="flex-1">
+        <!-- pipe prédéfini titlecase -->
+        <p class="font-semibold">{{ p.nom | titlecase }}</p>
+        <p class="text-sm text-slate-500">📞 {{ p.telephone }} · ✉️ {{ p.email }}</p>
+      </div>
+      <span class="bg-emerald-100 text-emerald-700 text-sm font-semibold rounded-full px-3 py-1">
+        💺 {{ p.places }} place(s)
+      </span>
+    </li>
+  } @empty {
+    <li class="py-3 text-slate-400 italic">Aucun passager pour le moment.</li>
+  }
+</ul>

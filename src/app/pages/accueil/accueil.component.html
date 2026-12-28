@@ -1,0 +1,42 @@
+<!-- Bannière -->
+<section class="bg-gradient-to-r from-emerald-600 to-teal-500 text-white rounded-2xl p-8 md:p-12 shadow-lg">
+  <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Allez à la fac ensemble 🎓</h1>
+  <p class="text-lg md:text-xl text-emerald-50 mb-6 max-w-2xl">
+    CoVoit Fac met en relation les étudiants qui font le même trajet.
+    Moins cher, plus convivial et meilleur pour la planète 🌱
+  </p>
+  <div class="flex flex-wrap gap-3">
+    <a routerLink="/trajets" class="bg-white text-emerald-700 font-semibold rounded-lg px-5 py-3 hover:bg-emerald-50">
+      Trouver un trajet
+    </a>
+    <a routerLink="/proposer" class="bg-amber-400 text-slate-800 font-semibold rounded-lg px-5 py-3 hover:bg-amber-300">
+      Proposer un trajet
+    </a>
+  </div>
+</section>
+
+<!-- Statistiques -->
+<section class="grid grid-cols-2 gap-4 my-8">
+  <div class="bg-white rounded-xl shadow p-6 text-center">
+    <p class="text-4xl font-bold text-emerald-600">{{ nombreTrajets() }}</p>
+    <p class="text-slate-500">trajets proposés</p>
+  </div>
+  <div class="bg-white rounded-xl shadow p-6 text-center">
+    <p class="text-4xl font-bold text-amber-500">{{ placesDisponibles() }}</p>
+    <p class="text-slate-500">places disponibles</p>
+  </div>
+</section>
+
+<!-- Comment ça marche -->
+<section class="mb-8">
+  <h2 class="text-2xl font-bold mb-4">Comment ça marche ?</h2>
+  <div class="grid md:grid-cols-3 gap-4">
+    @for (etape of etapes; track etape.titre; let i = $index) {
+      <div class="bg-white rounded-xl shadow p-6">
+        <p class="text-3xl mb-2">{{ etape.icone }}</p>
+        <p class="font-bold">{{ i + 1 }}. {{ etape.titre }}</p>
+        <p class="text-slate-500">{{ etape.texte }}</p>
+      </div>
+    }
+  </div>
+</section>

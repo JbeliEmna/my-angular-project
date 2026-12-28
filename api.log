@@ -1,0 +1,67 @@
+
+> covoit-fac@0.0.0 api
+> json-server --watch db.json --port 3000
+
+
+  \{^_^}/ hi!
+
+  Loading db.json
+  Done
+
+  Resources
+  http://localhost:3000/utilisateurs
+  http://localhost:3000/trajets
+  http://localhost:3000/reservations
+
+  Home
+  http://localhost:3000
+
+  Type s + enter at any time to create a snapshot of the database
+  Watching...
+
+[0mGET /utilisateurs?email=amine@etudiant.tn&motDePasse=123456 [32m200[0m 5.117 ms - 144[0m
+[0mGET /reservations?utilisateurId=1 [32m200[0m 3.235 ms - 2[0m
+[0mGET /reservations?conducteurId=1 [32m200[0m 3.654 ms - 2[0m
+[0mGET /trajets?_sort=date&_order=asc [32m200[0m 3.126 ms - 2[0m
+[0mGET /reservations?utilisateurId=1 [36m304[0m 2.205 ms - -[0m
+[0mGET /reservations?conducteurId=1 [36m304[0m 3.826 ms - -[0m
+[0mPOST /trajets [32m201[0m 7.807 ms - 270[0m
+[0mGET /trajets?_sort=date&_order=asc [32m200[0m 2.800 ms - 302[0m
+[0mGET /trajets?_sort=date&_order=asc [36m304[0m 1.720 ms - -[0m
+[0mGET /utilisateurs?email=mohamed@etudiant.tn&motDePasse=123456 [32m200[0m 2.789 ms - 145[0m
+[0mGET /reservations?utilisateurId=5 [32m200[0m 2.433 ms - 2[0m
+[0mGET /reservations?conducteurId=5 [32m200[0m 3.379 ms - 2[0m
+[0mGET /trajets?_sort=date&_order=asc [36m304[0m 2.544 ms - -[0m
+[0mGET /reservations?utilisateurId=5 [36m304[0m 2.926 ms - -[0m
+[0mGET /reservations?conducteurId=5 [36m304[0m 3.282 ms - -[0m
+[0mGET /trajets/1 [32m200[0m 2.913 ms - 270[0m
+[0mGET /reservations?utilisateurId=5 [36m304[0m 2.769 ms - -[0m
+[0mGET /reservations?conducteurId=5 [36m304[0m 3.029 ms - -[0m
+[0mGET /trajets/1 [36m304[0m 2.598 ms - -[0m
+[0mGET /trajets?_sort=date&_order=asc [36m304[0m 2.923 ms - -[0m
+[0mGET /reservations?utilisateurId=5 [36m304[0m 2.311 ms - -[0m
+[0mGET /reservations?conducteurId=5 [36m304[0m 3.060 ms - -[0m
+[0mGET /trajets/1 [36m304[0m 1.558 ms - -[0m
+[0mPOST /reservations [32m201[0m 3.064 ms - 176[0m
+[0mGET /reservations?utilisateurId=5 [32m200[0m 1.881 ms - 200[0m
+[0mGET /reservations?conducteurId=5 [36m304[0m 2.283 ms - -[0m
+[0mPATCH /trajets/1 [32m200[0m 2.823 ms - 270[0m
+[0mGET /reservations?utilisateurId=5 [36m304[0m 2.909 ms - -[0m
+[0mGET /reservations?conducteurId=5 [36m304[0m 3.038 ms - -[0m
+[0mGET /trajets?_sort=date&_order=asc [32m200[0m 3.427 ms - 302[0m
+[0mGET /utilisateurs?email=amine@etudiant.tn&motDePasse=123456 [36m304[0m 2.782 ms - -[0m
+[0mGET /reservations?utilisateurId=1 [36m304[0m 2.600 ms - -[0m
+[0mGET /reservations?conducteurId=1 [32m200[0m 3.176 ms - 200[0m
+[0mGET /trajets?_sort=date&_order=asc [36m304[0m 2.615 ms - -[0m
+[0mGET /reservations?utilisateurId=1 [36m304[0m 2.518 ms - -[0m
+[0mGET /reservations?conducteurId=1 [36m304[0m 3.168 ms - -[0m
+[0mGET /reservations?utilisateurId=1 [36m304[0m 1.661 ms - -[0m
+[0mGET /reservations?conducteurId=1 [36m304[0m 3.562 ms - -[0m
+[0mGET /trajets?_sort=date&_order=asc [36m304[0m 4.409 ms - -[0m
+[0mGET /reservations?utilisateurId=1 [36m304[0m 3.240 ms - -[0m
+[0mGET /reservations?conducteurId=1 [36m304[0m 3.889 ms - -[0m
+[0mGET /trajets/1 [32m200[0m 2.942 ms - 270[0m
+[0mDELETE /trajets/1?_dependent=reservations [32m200[0m 5.395 ms - 2[0m
+[0mGET /trajets?_sort=date&_order=asc [32m200[0m 2.665 ms - 2[0m
+[0mGET /reservations [32m200[0m 2.539 ms - 2[0m
+[0mGET /trajets [32m200[0m 2.424 ms - 2[0m

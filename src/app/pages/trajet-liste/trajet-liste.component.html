@@ -1,0 +1,32 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap justify-between items-center gap-4">
+    <h1 class="text-3xl font-bold text-slate-800">Trajets disponibles</h1>
+    <a routerLink="/proposer" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg px-4 py-2">
+      + Proposer un trajet
+    </a>
+  </div>
+
+  <!-- Enfant 1 : (rechercher) = on écoute son @Output -->
+  <app-barre-recherche (rechercher)="onRechercher($event)" />
+
+  @if (chargement()) {
+    <p class="text-center text-slate-500">Chargement...</p>
+  } @else if (erreur()) {
+    <p class="text-center text-red-600 bg-red-50 p-4 rounded-lg">
+      Impossible de contacter le serveur. Avez-vous lancé <b>npm run api</b> ?
+    </p>
+  } @else {
+    <p class="text-slate-500">{{ trajetsFiltres().length }} trajet(s) trouvé(s)</p>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Enfant 2 : [trajet] = on passe une donnée à son @Input -->
+      @for (trajet of trajetsFiltres(); track trajet.id) {
+        <app-trajet-carte [trajet]="trajet" [modifiable]="estMonTrajet(trajet)"
+                          (supprimer)="onSupprimer($event)" />
+      } @empty {
+        <!-- composant réutilisable -->
+        <app-message-vide texte="Aucun trajet ne correspond à votre recherche." />
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,65 @@
+<nav class="bg-emerald-600 text-white shadow-md">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a routerLink="/" class="text-xl font-bold flex items-center gap-2">
+      🚗 <span>CoVoit <span class="text-amber-300">Fac</span></span>
+    </a>
+
+    <!-- Bouton menu (mobile seulement) -->
+    <button class="md:hidden text-2xl" (click)="menuOuvert = !menuOuvert">☰</button>
+
+   
+    <ul
+      class="md:flex md:static md:flex-row md:items-center md:gap-6 md:p-0 md:bg-transparent
+             absolute top-16 left-0 right-0 flex-col gap-3 p-4 bg-emerald-600 z-10"
+      [class.hidden]="!menuOuvert"
+      [class.flex]="menuOuvert"
+      (click)="menuOuvert = false"
+    >
+      <li>
+        <a routerLink="/" routerLinkActive="text-amber-300"
+           [routerLinkActiveOptions]="{ exact: true }" class="hover:text-amber-200">Accueil</a>
+      </li>
+      <li>
+        <a routerLink="/trajets" routerLinkActive="text-amber-300" class="hover:text-amber-200">Trajets</a>
+      </li>
+
+      
+      @if (auth.estConnecte()) {
+        <li>
+          <a routerLink="/proposer" routerLinkActive="text-amber-300" class="hover:text-amber-200">Proposer</a>
+        </li>
+        <li>
+          <a routerLink="/mes-reservations" routerLinkActive="text-amber-300" class="hover:text-amber-200 flex items-center gap-1">
+            Mes réservations
+            <!-- pipe async : s'abonne automatiquement à l'observable du service partagé -->
+            <span class="bg-amber-400 text-emerald-900 text-xs font-bold rounded-full px-2 py-0.5">
+              {{ nombreReservations$ | async }}
+            </span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/profil" routerLinkActive="ring-2 ring-amber-300" title="Mon profil"
+             class="w-9 h-9 rounded-full bg-white text-emerald-700 font-bold flex items-center justify-center">
+            <!-- pipe personnalisé : initiales de l'utilisateur -->
+            {{ auth.utilisateur()?.nom | initiales }}
+          </a>
+        </li>
+        <li>
+          <button (click)="seDeconnecter()" class="bg-emerald-800 hover:bg-emerald-900 rounded-lg px-3 py-1.5 text-sm">
+            Déconnexion
+          </button>
+        </li>
+      } @else {
+        <li>
+          <a routerLink="/connexion" routerLinkActive="text-amber-300" class="hover:text-amber-200">Connexion</a>
+        </li>
+        <li>
+          <a routerLink="/inscription"
+             class="bg-amber-400 hover:bg-amber-300 text-emerald-900 font-semibold rounded-lg px-3 py-1.5">
+            S'inscrire
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</nav>

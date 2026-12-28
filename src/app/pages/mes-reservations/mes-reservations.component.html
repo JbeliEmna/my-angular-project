@@ -1,0 +1,73 @@
+<h1 class="text-3xl font-bold mb-6">📋 Mes réservations</h1>
+
+<!-- ===== Résumé ===== -->
+<section class="grid sm:grid-cols-3 gap-4 mb-8">
+  <div class="bg-white rounded-xl shadow p-5 text-center">
+    <p class="text-3xl font-bold text-emerald-600">{{ reservationsFaites().length }}</p>
+    <p class="text-slate-500">réservation(s) faite(s)</p>
+  </div>
+  <div class="bg-white rounded-xl shadow p-5 text-center">
+    <p class="text-3xl font-bold text-sky-600">{{ reservationsRecues().length }}</p>
+    <p class="text-slate-500">réservation(s) reçue(s)</p>
+  </div>
+  <div class="bg-white rounded-xl shadow p-5 text-center">
+    <p class="text-3xl font-bold text-amber-500">{{ placesRecues() }}</p>
+    <p class="text-slate-500">place(s) réservée(s) sur mes trajets</p>
+  </div>
+</section>
+
+<!-- ===== 1) Réservations que j'ai faites (je suis PASSAGER) ===== -->
+<h2 class="text-2xl font-bold mb-4">🎫 Mes réservations en tant que passager</h2>
+<div class="flex flex-col gap-4 mb-10">
+  @for (r of reservationsFaites(); track r.id) {
+    <div class="bg-white rounded-xl shadow p-5 flex flex-wrap justify-between items-center gap-4 border-l-4 border-emerald-500">
+      <div>
+        @if (trajetDe(r); as t) {
+          <p class="text-lg font-bold">{{ t.depart }} → {{ t.arrivee }}</p>
+          <p class="text-sm text-slate-500">📅 {{ t.date | date: 'dd/MM/yyyy à HH:mm' }}</p>
+          <p class="text-sm text-slate-500">👤 Conducteur : {{ t.conducteur }} · 📞 {{ t.telephone }}</p>
+        } @else {
+          <p class="text-lg font-bold text-slate-400">Trajet supprimé</p>
+        }
+        <p class="text-sm mt-1">💺 {{ r.places }} place(s) réservée(s)</p>
+      </div>
+      <div class="flex gap-2">
+        @if (trajetDe(r)) {
+          <a [routerLink]="['/trajets', r.trajetId]" class="bg-slate-200 hover:bg-slate-300 rounded-lg px-4 py-2 text-sm">Voir</a>
+        }
+        <button (click)="annuler(r)" class="bg-red-500 hover:bg-red-600 text-white rounded-lg px-4 py-2 text-sm">Annuler</button>
+      </div>
+    </div>
+  } @empty {
+    <!-- composant réutilisable -->
+    <app-message-vide icone="🎫" texte="Vous n'avez réservé aucun trajet."
+                      lien="/trajets" texteLien="Trouver un trajet" />
+  }
+</div>
+
+<!-- ===== 2) Réservations reçues sur mes trajets (je suis CONDUCTEUR) ===== -->
+<h2 class="text-2xl font-bold mb-4">📥 Réservations reçues sur mes trajets</h2>
+<div class="flex flex-col gap-4">
+  @for (trajet of mesTrajets(); track trajet.id) {
+    <section class="bg-white rounded-xl shadow p-5 border-l-4 border-sky-500">
+      <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+        <div>
+          <a [routerLink]="['/trajets', trajet.id]" class="text-lg font-bold hover:text-emerald-700">
+            {{ trajet.depart }} → {{ trajet.arrivee }}
+          </a>
+          <p class="text-sm text-slate-500">📅 {{ trajet.date | date: 'EEEE dd/MM/yyyy à HH:mm' }}</p>
+        </div>
+        <!-- pipe personnalisé placesRestantes -->
+        <span class="bg-sky-100 text-sky-700 text-sm font-semibold rounded-full px-3 py-1">
+          {{ trajet.placesReservees }}/{{ trajet.placesTotal }} · {{ trajet | placesRestantes }}
+        </span>
+      </div>
+
+      <!-- COMPOSANT ENFANT : on lui passe les passagers de CE trajet -->
+      <app-liste-passagers [passagers]="passagersDe(trajet)" />
+    </section>
+  } @empty {
+    <app-message-vide icone="🚙" texte="Vous n'avez proposé aucun trajet."
+                      lien="/proposer" texteLien="Proposer un trajet" />
+  }
+</div>

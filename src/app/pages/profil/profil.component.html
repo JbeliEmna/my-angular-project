@@ -1,0 +1,26 @@
+
+@if (auth.utilisateur(); as u) {
+  <section class="bg-white rounded-2xl shadow p-6 flex flex-wrap items-center gap-6 mb-8">
+    <!-- pipe personnalisé initiales -->
+    <div class="w-20 h-20 rounded-full bg-emerald-600 text-white text-3xl font-bold flex items-center justify-center">
+      {{ u.nom | initiales }}
+    </div>
+    <div>
+      <h1 class="text-2xl font-bold">{{ u.nom }}</h1>
+      <p class="text-slate-500">✉️ {{ u.email }} · 📞 {{ u.telephone }}</p>
+      <p class="text-sm text-emerald-700 mt-1">{{ mesTrajets().length }} trajet(s) proposé(s)</p>
+    </div>
+  </section>
+}
+
+<h2 class="text-2xl font-bold mb-4">🚗 Mes trajets proposés</h2>
+<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  @for (trajet of mesTrajets(); track trajet.id) {
+    <!-- RÉUTILISATION : même composant que dans /trajets, avec modifiable = true -->
+    <app-trajet-carte [trajet]="trajet" [modifiable]="true" (supprimer)="onSupprimer($event)" />
+  } @empty {
+    <!-- RÉUTILISATION du composant message vide -->
+    <app-message-vide icone="🚙" texte="Vous n'avez proposé aucun trajet."
+                      lien="/proposer" texteLien="Proposer un trajet" />
+  }
+</div>

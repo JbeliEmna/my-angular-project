@@ -1,0 +1,10 @@
+@if (notification$ | async; as notif) {
+  <div
+    class="fixed top-20 right-4 z-50 px-5 py-3 rounded-lg shadow-lg text-white flex items-center gap-3"
+    [ngClass]="notif.type === 'succes' ? 'bg-emerald-500' : 'bg-red-500'"
+  >
+    <span>{{ notif.type === 'succes' ? '✅' : '❌' }}</span>
+    <span>{{ notif.texte }}</span>
+    <button class="ml-2 font-bold" (click)="notificationService.fermer()">✕</button>
+  </div>
+}

@@ -1,0 +1,91 @@
+<div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-8">
+  <h1 class="text-2xl font-bold mb-6">
+    {{ idModification ? '✏️ Modifier le trajet' : '🚗 Proposer un trajet' }}
+  </h1>
+
+  <!-- [formGroup] relie le <form> au FormGroup du TypeScript -->
+  <form [formGroup]="form" (ngSubmit)="enregistrer()" class="grid md:grid-cols-2 gap-4">
+
+    <!-- Info : le conducteur est l'utilisateur connecté -->
+    <p class="md:col-span-2 bg-emerald-50 text-emerald-800 rounded-lg p-3 text-sm">
+      👤 Conducteur : <b>{{ nomConducteur }}</b> — votre nom et votre téléphone viennent de votre compte.
+    </p>
+
+    <div>
+      <label class="block font-medium mb-1">Ville de départ *</label>
+      <select formControlName="depart" class="w-full border rounded-lg p-2"
+              [class.border-red-500]="champInvalide('depart')">
+        <option value="">-- Choisir --</option>
+        @for (ville of villes; track ville) { <option [value]="ville">{{ ville }}</option> }
+      </select>
+      <app-erreur-champ [afficher]="champInvalide('depart')">Obligatoire.</app-erreur-champ>
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1">Ville d'arrivée *</label>
+      <select formControlName="arrivee" class="w-full border rounded-lg p-2"
+              [class.border-red-500]="champInvalide('arrivee')">
+        <option value="">-- Choisir --</option>
+        @for (ville of villes; track ville) { <option [value]="ville">{{ ville }}</option> }
+      </select>
+      <app-erreur-champ [afficher]="champInvalide('arrivee')">Obligatoire.</app-erreur-champ>
+    </div>
+
+  
+    <div class="md:col-span-2">
+      <app-erreur-champ [afficher]="form.errors?.['memesVilles']">
+        La ville de départ et la ville d'arrivée doivent être différentes.
+      </app-erreur-champ>
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1">Date et heure *</label>
+      <input type="datetime-local" formControlName="date" class="w-full border rounded-lg p-2"
+             [class.border-red-500]="champInvalide('date')" />
+ 
+      <app-erreur-champ [afficher]="champInvalide('date') && form.get('date')?.hasError('required')">
+        La date est obligatoire.
+      </app-erreur-champ>
+      <app-erreur-champ [afficher]="form.get('date')?.hasError('dateFuture')">
+        La date doit être dans le futur.
+      </app-erreur-champ>
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1">Voiture *</label>
+      <input formControlName="voiture" placeholder="Ex : Clio blanche" class="w-full border rounded-lg p-2"
+             [class.border-red-500]="champInvalide('voiture')" />
+      <app-erreur-champ [afficher]="champInvalide('voiture')">Obligatoire.</app-erreur-champ>
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1">Prix par place (DT) *</label>
+      <input type="number" formControlName="prix" class="w-full border rounded-lg p-2"
+             [class.border-red-500]="champInvalide('prix')" />
+      <app-erreur-champ [afficher]="champInvalide('prix')">Entre 0 et 100 DT.</app-erreur-champ>
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1">Nombre de places *</label>
+      <input type="number" formControlName="placesTotal" class="w-full border rounded-lg p-2"
+             [class.border-red-500]="champInvalide('placesTotal')" />
+      <app-erreur-champ [afficher]="champInvalide('placesTotal')">Entre 1 et 8 places.</app-erreur-champ>
+    </div>
+
+    <div class="md:col-span-2">
+      <label class="block font-medium mb-1">Description</label>
+      <textarea formControlName="description" rows="3" class="w-full border rounded-lg p-2"
+                placeholder="Point de rendez-vous, bagages..."></textarea>
+      <app-erreur-champ [afficher]="champInvalide('description')">200 caractères maximum.</app-erreur-champ>
+    </div>
+
+    <div class="md:col-span-2 flex gap-3">
+      <a routerLink="/trajets" class="flex-1 text-center bg-slate-200 hover:bg-slate-300 rounded-lg py-3">Annuler</a>
+      <!-- [disabled] : le bouton est désactivé tant que le formulaire est invalide -->
+      <button type="submit" [disabled]="form.invalid"
+              class="flex-1 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white rounded-lg py-3 font-semibold">
+        {{ idModification ? 'Enregistrer' : 'Publier' }}
+      </button>
+    </div>
+  </form>
+</div>

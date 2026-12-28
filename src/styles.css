@@ -1,0 +1,7 @@
+/* Import de Tailwind CSS (version 4) : toutes les classes utilitaires sont disponibles */
+@import "tailwindcss";
+
+/* Styles globaux simples */
+body {
+  @apply bg-slate-50 text-slate-800;
+}

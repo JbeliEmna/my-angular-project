@@ -1,0 +1,47 @@
+<div appSurbrillance couleur="#10b981"
+     class="bg-white rounded-xl shadow border-2 border-transparent transition duration-200 p-5 flex flex-col gap-3">
+
+  <!-- Partie grisée si le trajet est complet (directive personnalisée) -->
+  <div [appComplet]="estComplet" class="flex flex-col gap-3">
+    <div class="flex justify-between items-start">
+      <div>
+        <!-- pipe prédéfini uppercase -->
+        <p class="text-lg font-bold text-slate-800">
+          {{ trajet.depart | uppercase }} → {{ trajet.arrivee | uppercase }}
+        </p>
+        <!-- pipe prédéfini date avec un format -->
+        <p class="text-sm text-slate-500">📅 {{ trajet.date | date: 'EEEE dd/MM/yyyy à HH:mm' }}</p>
+      </div>
+      <!-- pipe prédéfini currency -->
+      <span class="text-emerald-700 font-bold text-lg whitespace-nowrap">
+        {{ trajet.prix | currency: 'TND' : 'symbol' : '1.0-3' }}
+      </span>
+    </div>
+
+    <p class="text-sm text-slate-600">👤 {{ trajet.conducteur }} · 🚘 {{ trajet.voiture }}</p>
+
+    <div class="flex flex-wrap gap-2 text-xs font-semibold">
+      <!-- pipe personnalisé tempsAvant -->
+      <span class="bg-sky-100 text-sky-700 px-2 py-1 rounded-full">⏱ {{ trajet.date | tempsAvant }}</span>
+      <!-- pipe personnalisé placesRestantes -->
+      <span class="px-2 py-1 rounded-full"
+            [class]="estComplet ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'">
+        💺 {{ trajet | placesRestantes }}
+      </span>
+    </div>
+  </div>
+
+  <div class="flex gap-2 mt-2">
+    <a [routerLink]="['/trajets', trajet.id]"
+       class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg py-2 text-sm">
+      Voir détails
+    </a>
+   
+    @if (modifiable) {
+      <a [routerLink]="['/modifier', trajet.id]" title="Modifier"
+         class="bg-amber-400 hover:bg-amber-500 text-slate-800 rounded-lg px-3 py-2 text-sm">✏️</a>
+      <button (click)="onSupprimer()" title="Supprimer"
+              class="bg-red-500 hover:bg-red-600 text-white rounded-lg px-3 py-2 text-sm">🗑️</button>
+    }
+  </div>
+</div>

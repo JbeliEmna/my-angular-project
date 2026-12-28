@@ -1,0 +1,68 @@
+<div class="max-w-xl mx-auto">
+  <a [routerLink]="['/trajets', trajet()?.id]" class="text-emerald-700 hover:underline">← Retour au trajet</a>
+
+  @if (trajet(); as trajet) {
+    <div class="mt-4 bg-white rounded-2xl shadow-lg p-6 md:p-8">
+      <h1 class="text-2xl font-bold mb-1">💺 Réserver une place</h1>
+      <p class="text-slate-500 mb-6">
+        {{ trajet.depart }} → {{ trajet.arrivee }} · {{ trajet.date | date: 'dd/MM/yyyy HH:mm' }}
+      </p>
+
+      @if (estMonTrajet()) {
+        <p class="bg-sky-50 text-sky-700 p-4 rounded-lg">
+          🚗 Vous êtes le conducteur de ce trajet : vous ne pouvez pas le réserver.
+        </p>
+      } @else {
+        <!-- #f="ngForm" : variable de référence pour accéder à l'état du formulaire -->
+        <form #f="ngForm" (ngSubmit)="reserver(f)" class="flex flex-col gap-4">
+          <p class="text-sm text-slate-500">Vos informations sont pré-remplies depuis votre compte.</p>
+
+          <div>
+            <label class="block font-medium mb-1">Nom complet *</label>
+            
+            <input name="nom" [(ngModel)]="reservation.nom" #nom="ngModel"
+                   required minlength="3" class="w-full border rounded-lg p-2"
+                   [class.border-red-500]="nom.invalid && nom.touched" />
+            <app-erreur-champ [afficher]="nom.invalid && nom.touched">Au moins 3 caractères.</app-erreur-champ>
+          </div>
+
+          <div>
+            <label class="block font-medium mb-1">Email *</label>
+            <input name="email" type="email" [(ngModel)]="reservation.email" #email="ngModel"
+                   required email class="w-full border rounded-lg p-2"
+                   [class.border-red-500]="email.invalid && email.touched" />
+            <app-erreur-champ [afficher]="email.invalid && email.touched">Adresse email invalide.</app-erreur-champ>
+          </div>
+
+          <div>
+            <label class="block font-medium mb-1">Téléphone *</label>
+            <input name="telephone" [(ngModel)]="reservation.telephone" #tel="ngModel"
+                   required pattern="^[2-9][0-9]{7}$" class="w-full border rounded-lg p-2"
+                   [class.border-red-500]="tel.invalid && tel.touched" />
+            <app-erreur-champ [afficher]="tel.invalid && tel.touched">Numéro tunisien de 8 chiffres.</app-erreur-champ>
+          </div>
+
+          <div>
+            <label class="block font-medium mb-1">Nombre de places * (max {{ placesRestantes }})</label>
+            <!-- [min] et [max] : validation dynamique  -->
+            <input name="places" type="number" [(ngModel)]="reservation.places" #places="ngModel"
+                   required [min]="1" [max]="placesRestantes" class="w-full border rounded-lg p-2"
+                   [class.border-red-500]="places.invalid" />
+            <app-erreur-champ [afficher]="places.invalid">
+              Choisissez entre 1 et {{ placesRestantes }} place(s).
+            </app-erreur-champ>
+          </div>
+
+          <p class="bg-emerald-50 text-emerald-800 rounded-lg p-3 font-semibold">
+            Total à payer au conducteur : {{ total | currency: 'TND' : 'symbol' : '1.0-3' }}
+          </p>
+
+          <button type="submit" [disabled]="f.invalid"
+                  class="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white rounded-lg py-3 font-semibold">
+            Confirmer la réservation
+          </button>
+        </form>
+      }
+    </div>
+  }
+</div>

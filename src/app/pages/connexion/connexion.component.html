@@ -1,0 +1,39 @@
+<div class="max-w-md mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-8">
+  <h1 class="text-2xl font-bold mb-1">🔑 Connexion</h1>
+  <p class="text-slate-500 mb-6">Connectez-vous pour proposer ou réserver un trajet.</p>
+
+  <!-- #f="ngForm" : variable qui donne accès à l'état du formulaire (f.invalid...) -->
+  <form #f="ngForm" (ngSubmit)="seConnecter(f)" class="flex flex-col gap-4">
+    <div>
+      <label class="block font-medium mb-1">Email</label>
+      <input name="email" type="email" [(ngModel)]="identifiants.email" #email="ngModel"
+             required email class="w-full border rounded-lg p-2"
+             [class.border-red-500]="email.invalid && email.touched" />
+      <!-- composant réutilisable + projection de contenu -->
+      <app-erreur-champ [afficher]="email.invalid && email.touched">Email valide obligatoire.</app-erreur-champ>
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1">Mot de passe</label>
+      <input name="motDePasse" type="password" [(ngModel)]="identifiants.motDePasse" #mdp="ngModel"
+             required class="w-full border rounded-lg p-2"
+             [class.border-red-500]="mdp.invalid && mdp.touched" />
+      <app-erreur-champ [afficher]="mdp.invalid && mdp.touched">Mot de passe obligatoire.</app-erreur-champ>
+    </div>
+
+    @if (erreur()) {
+      <p class="bg-red-50 text-red-700 p-3 rounded-lg text-sm">{{ erreur() }}</p>
+    }
+
+    <button type="submit" [disabled]="f.invalid"
+            class="bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-400 text-white rounded-lg py-3 font-semibold">
+      Se connecter
+    </button>
+  </form>
+
+  <p class="text-center text-sm text-slate-500 mt-6">
+    Pas encore de compte ?
+    <a routerLink="/inscription" class="text-emerald-700 font-semibold hover:underline">Créer un compte</a>
+  </p>
+  <p class="text-center text-xs text-slate-400 mt-2">Compte de test : amine&#64;etudiant.tn / 123456</p>
+</div>
